@@ -1,0 +1,35 @@
+# Render Deployment Blueprint for Event Intelligence Hub
+services:
+  - type: web
+    name: event-intelligence-hub
+    env: node
+    plan: free # Deploys on Render's free tier
+    buildCommand: npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.11.0 # Match local node environment
+
+      # Supabase Credentials
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false # Set in Render Dashboard
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false # Set in Render Dashboard
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false # Set in Render Dashboard
+
+      # Gemini API Credentials
+      - key: GEMINI_API_KEY
+        sync: false # Set in Render Dashboard
+
+      # Secure Sync Token (Cron)
+      - key: CRON_SECRET
+        sync: false # Set in Render Dashboard
+
+      # Google Sheets & Service Account Integration
+      - key: GOOGLE_SERVICE_ACCOUNT_EMAIL
+        sync: false # Set in Render Dashboard
+      - key: GOOGLE_PRIVATE_KEY
+        sync: false # Set in Render Dashboard
+      - key: GOOGLE_SHEETS_SPREADSHEET_ID
+        sync: false # Set in Render Dashboard
